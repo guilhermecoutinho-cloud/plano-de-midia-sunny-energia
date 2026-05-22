@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plano Estratégico de Mídia - Meta Ads B2B</title>
+    <title>Plano Estratégico de Mídia - B2B</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -16,16 +16,15 @@
                     },
                     colors: {
                         brand: {
-                            dark: '#030712', // Cinza muito escuro/preto
-                            primary: '#2563eb', // Azul vibrante
-                            accent: '#f59e0b', // Laranja/Amarelo energia
-                            neon: '#38bdf8', // Azul neon
+                            dark: '#030712',
+                            primary: '#2563eb',
+                            accent: '#f97316',
+                            neon: '#38bdf8'
                         }
                     },
                     animation: {
-                        'blob': 'blob 7s infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'blob': 'blob 10s infinite',
+                        'float': 'float 3s ease-in-out infinite',
                     },
                     keyframes: {
                         blob: {
@@ -36,7 +35,7 @@
                         },
                         float: {
                             '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-20px)' },
+                            '50%': { transform: 'translateY(-6px)' },
                         }
                     }
                 }
@@ -50,74 +49,47 @@
             overflow-x: hidden;
         }
         
-        /* Glassmorphism e Efeitos Premium */
         .glass-card {
             background: rgba(255, 255, 255, 0.03);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        
-        .glass-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            border-color: rgba(245, 158, 11, 0.5); /* Borda laranja no hover */
-            box-shadow: 0 15px 40px -5px rgba(245, 158, 11, 0.2), 0 0 20px rgba(37, 99, 235, 0.2);
-            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .text-gradient {
-            background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            background: linear-gradient(to right, #f97316, #ef4444);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-clip: text;
         }
 
-        .text-gradient-blue {
-            background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* Classes para animação via Scroll (JavaScript) */
         .reveal {
             opacity: 0;
-            transform: translateY(60px);
-            transition: all 0.8s ease-out;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
+        
         .reveal.active {
             opacity: 1;
             transform: translateY(0);
         }
-        
-        /* Atrasos em cascata para os cards */
+
         .delay-100 { transition-delay: 100ms; }
         .delay-200 { transition-delay: 200ms; }
         .delay-300 { transition-delay: 300ms; }
-        .delay-400 { transition-delay: 400ms; }
     </style>
 </head>
-<body class="font-sans antialiased selection:bg-brand-accent selection:text-brand-dark relative">
+<body class="font-sans antialiased selection:bg-brand-accent selection:text-white">
 
-    <!-- Elementos de Background Animados (Blobs) -->
-    <div class="fixed inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
-        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-blue-600 rounded-full mix-blend-screen filter blur-[100px] opacity-30 animate-blob"></div>
-        <div class="absolute top-[20%] right-[-10%] w-96 h-96 bg-brand-accent rounded-full mix-blend-screen filter blur-[120px] opacity-20 animate-blob animation-delay-2000"></div>
-        <div class="absolute bottom-[-20%] left-[20%] w-[500px] h-[500px] bg-purple-600 rounded-full mix-blend-screen filter blur-[120px] opacity-20 animate-blob animation-delay-4000"></div>
-        <!-- Grade de fundo (Grid pattern) -->
-        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=')] opacity-50 z-0"></div>
+    <!-- Background Orbs -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-brand-primary/20 blur-[120px] mix-blend-screen animate-blob"></div>
+        <div class="absolute top-[20%] right-[-10%] w-[30%] h-[40%] rounded-full bg-brand-accent/20 blur-[120px] mix-blend-screen animate-blob animation-delay-2000"></div>
+        <div class="absolute bottom-[-20%] left-[20%] w-[50%] h-[50%] rounded-full bg-brand-neon/10 blur-[120px] mix-blend-screen animate-blob animation-delay-4000"></div>
     </div>
 
     <!-- Header Section -->
     <header class="relative z-10 min-h-[80vh] flex items-center justify-center py-20 px-6 lg:px-20 overflow-hidden border-b border-white/5">
         <div class="max-w-6xl mx-auto w-full flex flex-col items-center text-center">
-            
-            <div class="reveal inline-flex items-center gap-2 bg-white/5 border border-white/10 backdrop-blur-md px-4 py-2 rounded-full text-sm font-semibold tracking-widest uppercase mb-8 text-brand-neon shadow-[0_0_15px_rgba(56,189,248,0.2)]">
-                <span class="w-2 h-2 rounded-full bg-brand-neon animate-ping"></span>
-                Operação "Sniper" B2B
-            </div>
             
             <h1 class="reveal delay-100 text-5xl md:text-7xl font-extrabold leading-tight mb-6 tracking-tight">
                 Plano de Captação: <br>
@@ -125,63 +97,61 @@
             </h1>
             
             <p class="reveal delay-200 text-slate-400 text-lg md:text-2xl max-w-3xl font-light mb-12 leading-relaxed">
-                Estratégia imersiva no <strong class="text-white">Meta Ads</strong> para filtrar curiosos e pescar exatos <span class="text-brand-accent font-bold">5 tomadores de decisão</span> por mês com alto poder de investimento.
+                Campanha no <strong class="text-white">Meta Ads</strong> com foco em qualificação, com o objetivo de gerar <span class="text-brand-accent font-bold">5 contatos comerciais</span> por mês de empresas com alto potencial de investimento.
             </p>
 
-            <div class="reveal delay-300 glass-card px-8 py-6 rounded-3xl inline-flex flex-col md:flex-row items-center gap-6 border-t border-l border-white/20">
-                <div class="animate-float">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-brand-accent to-red-500 flex items-center justify-center text-white text-2xl shadow-[0_0_30px_rgba(245,158,11,0.5)]">
-                        <i class="fas fa-bolt"></i>
-                    </div>
+            <div class="reveal delay-300 glass-card px-8 py-6 rounded-3xl inline-flex flex-col md:flex-row items-center gap-6 border-t border-l border-white/20 hover:border-white/40 transition-colors">
+                <div class="w-14 h-14 bg-gradient-to-br from-brand-accent to-orange-600 rounded-2xl flex items-center justify-center text-white text-2xl shadow-[0_0_20px_rgba(249,115,22,0.4)] animate-float">
+                    <i class="fas fa-bolt"></i>
                 </div>
                 <div class="text-left">
-                    <p class="text-sm text-slate-400 uppercase tracking-widest font-semibold mb-1">Ticket Médio Alvo</p>
-                    <p class="text-4xl font-extrabold text-white text-gradient-blue tracking-tight">R$ 500.000,00</p>
+                    <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-1">Ticket Médio Alvo</p>
+                    <p class="text-4xl font-extrabold text-white tracking-tight">R$ 500.000,00</p>
                 </div>
             </div>
-            
-            <!-- Mouse scroll indicator -->
-            <div class="absolute bottom-10 animate-bounce text-slate-500 text-2xl">
-                <i class="fas fa-chevron-down"></i>
-            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+            <i class="fas fa-chevron-down text-2xl text-white"></i>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main class="relative z-10 max-w-6xl mx-auto px-6 lg:px-20 py-24 space-y-32">
+    <main class="max-w-6xl mx-auto px-6 lg:px-20 py-24 relative z-10 space-y-32">
         
         <!-- Executive Summary -->
         <section class="reveal">
             <div class="flex items-center gap-4 mb-8">
                 <div class="w-12 h-1 bg-brand-neon rounded-full"></div>
-                <h2 class="text-3xl font-bold text-white uppercase tracking-wider">O Diagnóstico</h2>
+                <h2 class="text-3xl font-bold text-white uppercase tracking-wider">O Cenário Atual</h2>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="glass-card p-8 rounded-3xl relative overflow-hidden group">
+                <div class="glass-card p-8 rounded-3xl relative overflow-hidden group hover:border-white/20 transition-colors duration-500">
                     <div class="absolute top-0 right-0 w-32 h-32 bg-brand-primary opacity-20 blur-2xl rounded-full group-hover:scale-150 transition-transform duration-500"></div>
                     <h3 class="text-xl font-bold text-white mb-4 flex items-center"><i class="fas fa-fire text-brand-accent mr-3"></i> O Problema Atual</h3>
                     <p class="text-slate-400 mb-6 leading-relaxed text-lg">
-                        Campanhas anteriores atraíram apenas especuladores residenciais. A concorrência (Ampexx, Lins) tem presença forte, mas falha na <strong>transparência e engenharia</strong>. Precisamos elevar a percepção de valor.
+                        Campanhas anteriores trouxeram contatos residenciais desqualificados. Nossos principais concorrentes têm presença online, mas deixam a desejar na transparência e qualidade técnica. Nosso foco será destacar esses diferenciais.
                     </p>
                     <div class="space-y-3">
                         <div class="flex items-center text-slate-300 bg-white/5 p-3 rounded-xl border border-white/5">
                             <i class="fas fa-money-bill-wave text-green-400 mr-3"></i> Verba Mensal: <strong>R$ 1.000,00</strong> (R$ 33/dia)
                         </div>
                         <div class="flex items-center text-slate-300 bg-white/5 p-3 rounded-xl border border-white/5">
-                            <i class="fas fa-bullseye text-brand-neon mr-3"></i> Meta: <strong>5 Oportunidades Quentes</strong>
+                            <i class="fas fa-bullseye text-brand-neon mr-3"></i> Meta: <strong>5 Oportunidades Qualificadas</strong>
                         </div>
                     </div>
                 </div>
 
-                <div class="glass-card p-8 rounded-3xl relative overflow-hidden group border-brand-accent/30">
+                <div class="glass-card p-8 rounded-3xl relative overflow-hidden group border-brand-accent/30 hover:border-brand-accent/60 transition-colors duration-500">
                     <div class="absolute bottom-0 left-0 w-32 h-32 bg-brand-accent opacity-20 blur-2xl rounded-full group-hover:scale-150 transition-transform duration-500"></div>
-                    <h3 class="text-xl font-bold text-white mb-4 flex items-center"><i class="fas fa-crosshairs text-brand-neon mr-3"></i> A Solução Sniper</h3>
+                    <h3 class="text-xl font-bold text-white mb-4 flex items-center"><i class="fas fa-crosshairs text-brand-neon mr-3"></i> Nossa Abordagem</h3>
                     <p class="text-slate-300 leading-relaxed text-lg">
-                        Com verba enxuta, a pulverização é nosso inimigo. Faremos apenas <strong>uma campanha blindada</strong>. O criativo irá repelir o cliente residencial e o formulário exigirá dados rigorosos, garantindo que o seu tempo seja gasto apenas com Diretores e Produtores Rurais.
+                        Com o orçamento de R$ 1.000 mensais, concentraremos os esforços em uma única campanha. Os anúncios e formulários serão estruturados para atrair apenas o público-alvo, evitando que o seu tempo seja gasto com clientes residenciais.
                     </p>
                     <div class="mt-6 inline-flex items-center justify-center w-full bg-brand-accent/10 text-brand-accent border border-brand-accent/20 py-3 rounded-xl font-bold">
-                        Foco Total em Qualidade > Volume
+                        Prioridade na Qualidade dos Contatos
                     </div>
                 </div>
             </div>
@@ -191,58 +161,58 @@
         <section>
             <div class="flex items-center justify-center gap-4 mb-16 reveal">
                 <div class="w-16 h-1 bg-gradient-to-r from-transparent to-brand-accent rounded-full"></div>
-                <h2 class="text-4xl font-extrabold text-white text-center">A Arquitetura de Conversão</h2>
+                <h2 class="text-4xl font-extrabold text-white text-center">Estrutura da Campanha</h2>
                 <div class="w-16 h-1 bg-gradient-to-l from-transparent to-brand-accent rounded-full"></div>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 
                 <!-- Pillar 1 -->
-                <div class="glass-card p-10 rounded-3xl reveal delay-100 relative">
+                <div class="glass-card p-10 rounded-3xl reveal delay-100 relative hover:-translate-y-2 transition-transform duration-300 hover:shadow-[0_10px_30px_rgba(37,99,235,0.2)]">
                     <div class="absolute -top-6 -left-6 w-16 h-16 bg-blue-500/20 backdrop-blur-xl border border-blue-500/30 rounded-2xl flex items-center justify-center text-blue-400 text-2xl shadow-lg transform rotate-12">
                         <i class="fas fa-users"></i>
                     </div>
-                    <h3 class="text-2xl font-bold text-white mb-4 mt-2">1. Segmentação a Laser</h3>
+                    <h3 class="text-2xl font-bold text-white mb-4 mt-2">1. Segmentação do Público</h3>
                     <p class="text-slate-400 mb-6 text-lg leading-relaxed">
-                        Algoritmo treinado para encontrar apenas quem assina o cheque. Zero desperdício com público fora do perfil.
+                        Direcionamento focado nos tomadores de decisão, evitando desperdício de verba com usuários fora do perfil comercial.
                     </p>
                     <ul class="space-y-4 text-slate-300">
-                        <li class="flex items-center bg-white/5 p-3 rounded-lg">
-                            <i class="fas fa-check-circle text-brand-neon mr-3 text-lg"></i>
-                            <span><strong>Cargos:</strong> Diretores, Sócios, Proprietários.</span>
+                        <li class="flex items-start bg-white/5 p-3 rounded-xl border border-white/5">
+                            <i class="fas fa-check-circle text-brand-neon mt-1 mr-3"></i>
+                            <span><strong>Cargos:</strong> Diretores, Proprietários, Sócios, Gerentes de Operações.</span>
                         </li>
-                        <li class="flex items-center bg-white/5 p-3 rounded-lg">
-                            <i class="fas fa-check-circle text-brand-neon mr-3 text-lg"></i>
-                            <span><strong>Setores:</strong> Indústria, Avicultura, Agronegócio.</span>
+                        <li class="flex items-start bg-white/5 p-3 rounded-xl border border-white/5">
+                            <i class="fas fa-check-circle text-brand-neon mt-1 mr-3"></i>
+                            <span><strong>Setores:</strong> Agronegócio, Avicultura, Indústria de Transformação.</span>
                         </li>
                     </ul>
                 </div>
 
                 <!-- Pillar 2 -->
-                <div class="glass-card p-10 rounded-3xl reveal delay-200 relative">
+                <div class="glass-card p-10 rounded-3xl reveal delay-200 relative hover:-translate-y-2 transition-transform duration-300 hover:shadow-[0_10px_30px_rgba(249,115,22,0.2)]">
                     <div class="absolute -top-6 -right-6 w-16 h-16 bg-orange-500/20 backdrop-blur-xl border border-orange-500/30 rounded-2xl flex items-center justify-center text-orange-400 text-2xl shadow-lg transform -rotate-12">
                         <i class="fas fa-video"></i>
                     </div>
-                    <h3 class="text-2xl font-bold text-white mb-4 mt-2">2. Criativo Repelente</h3>
+                    <h3 class="text-2xl font-bold text-white mb-4 mt-2">2. Anúncios Qualificadores</h3>
                     <p class="text-slate-400 mb-6 text-lg leading-relaxed">
-                        O anúncio precisa afastar o curioso residencial. Imagens premium (drones em indústrias) e copy agressivo.
+                        Os anúncios deixarão claro que o foco é empresarial. Usaremos imagens de projetos em indústrias e textos objetivos.
                     </p>
                     <div class="bg-black/40 p-5 rounded-xl border border-white/10 relative">
                         <i class="fas fa-quote-left absolute top-3 left-3 text-slate-600 text-2xl opacity-50"></i>
                         <p class="text-slate-300 italic relative z-10 pl-6">
-                            "Se você é dono de indústria e sua conta de energia passa dos R$ 10.000... Nós garantimos engenharia de ponta com 100% de transparência."
+                            "Projetos de energia para indústrias com faturas acima de R$ 10.000. Engenharia de ponta com 100% de transparência."
                         </p>
                     </div>
                 </div>
 
-                <!-- Pillar 3 -->
-                <div class="glass-card p-10 rounded-3xl reveal delay-300 relative">
+                <!-- Pillar 3 (Centralizado) -->
+                <div class="glass-card p-10 rounded-3xl reveal delay-300 relative md:col-span-2 max-w-xl mx-auto w-full hover:-translate-y-2 transition-transform duration-300 hover:shadow-[0_10px_30px_rgba(34,197,94,0.2)]">
                     <div class="absolute -bottom-6 -left-6 w-16 h-16 bg-green-500/20 backdrop-blur-xl border border-green-500/30 rounded-2xl flex items-center justify-center text-green-400 text-2xl shadow-lg transform -rotate-12">
                         <i class="fas fa-shield-alt"></i>
                     </div>
-                    <h3 class="text-2xl font-bold text-white mb-4">3. O "Cão de Guarda"</h3>
+                    <h3 class="text-2xl font-bold text-white mb-4">3. Formulário de Contato</h3>
                     <p class="text-slate-400 mb-6 text-lg leading-relaxed">
-                        Formulário nativo no Meta Ads com perguntas de múltipla escolha para desqualificar imediatamente perfis ruins.
+                        Usaremos o formulário do próprio Meta Ads com perguntas obrigatórias para filtrar os contatos antes que cheguem ao comercial.
                     </p>
                     <div class="space-y-3">
                         <div class="flex items-center text-slate-300 bg-white/5 p-3 rounded-lg border-l-4 border-brand-accent">
@@ -254,33 +224,6 @@
                     </div>
                 </div>
 
-                <!-- Pillar 4 -->
-                <div class="glass-card p-10 rounded-3xl reveal delay-400 relative">
-                    <div class="absolute -bottom-6 -right-6 w-16 h-16 bg-purple-500/20 backdrop-blur-xl border border-purple-500/30 rounded-2xl flex items-center justify-center text-purple-400 text-2xl shadow-lg transform rotate-12">
-                        <i class="fas fa-robot"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-white mb-4">4. Automação e CRM</h3>
-                    <p class="text-slate-400 mb-6 text-lg leading-relaxed">
-                        Tempo de resposta é dinheiro. O lead qualificado cai direto no seu WhatsApp e no funil do Kommo CRM.
-                    </p>
-                    <div class="flex items-center justify-between bg-black/40 p-6 rounded-xl border border-white/10">
-                        <div class="text-center animate-pulse-slow">
-                            <i class="fab fa-instagram text-3xl text-pink-500 mb-2 drop-shadow-[0_0_10px_rgba(236,72,153,0.5)]"></i>
-                        </div>
-                        <div class="w-12 h-0.5 bg-gradient-to-r from-pink-500 to-slate-500 relative">
-                            <div class="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-slate-500"></div>
-                        </div>
-                        <div class="text-center">
-                            <i class="fas fa-bolt text-3xl text-brand-accent mb-2 drop-shadow-[0_0_10px_rgba(245,158,11,0.5)]"></i>
-                        </div>
-                        <div class="w-12 h-0.5 bg-gradient-to-r from-brand-accent to-blue-500 relative">
-                            <div class="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-blue-500"></div>
-                        </div>
-                        <div class="text-center">
-                            <i class="fas fa-handshake text-3xl text-blue-500 mb-2 drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]"></i>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
 
@@ -291,21 +234,21 @@
                 <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand-primary/20 via-transparent to-transparent opacity-50"></div>
                 
                 <div class="relative z-10">
-                    <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-6">Pronto para dominar o mercado?</h2>
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-6">Próximos Passos</h2>
                     <p class="text-slate-300 max-w-2xl mx-auto mb-10 text-xl font-light">
-                        Aprovando este escopo, iniciamos imediatamente a montagem da infraestrutura técnica, redação dos anúncios e design dos criativos.
+                        Com a aprovação deste planejamento, daremos início às configurações da campanha, criação dos textos e das artes dos anúncios.
                     </p>
                     
                     <div class="flex flex-col sm:flex-row justify-center gap-6">
                         <button onclick="document.getElementById('feedback').classList.remove('hidden'); this.classList.add('scale-95')" class="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-brand-dark bg-brand-accent rounded-full overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(245,158,11,0.6)]">
                             <span class="absolute w-0 h-0 transition-all duration-500 ease-out bg-white rounded-full group-hover:w-56 group-hover:h-56 opacity-10"></span>
-                            <i class="fas fa-rocket mr-3 text-xl"></i>
-                            <span class="relative text-lg">Aprovar Plano de Ação</span>
+                            <i class="fas fa-check mr-3 text-xl"></i>
+                            <span class="relative text-lg">Aprovar Planejamento</span>
                         </button>
                         
                         <button onclick="alert('Vamos alinhar os detalhes via WhatsApp!')" class="inline-flex items-center justify-center px-8 py-4 font-bold text-white bg-transparent border-2 border-white/20 rounded-full hover:bg-white/10 hover:border-white/50 transition-all duration-300">
                             <i class="fab fa-whatsapp mr-3 text-xl text-green-400"></i>
-                            <span class="text-lg">Solicitar Ajustes</span>
+                            <span class="text-lg">Solicitar Alterações</span>
                         </button>
                     </div>
                     
@@ -315,7 +258,7 @@
                             <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white">
                                 <i class="fas fa-check"></i>
                             </div>
-                            <p class="font-semibold text-lg">Excelente! Plano aprovado.</p>
+                            <p class="font-semibold text-lg">Planejamento aprovado com sucesso.</p>
                         </div>
                     </div>
                 </div>
@@ -324,21 +267,18 @@
 
     </main>
 
-    <footer class="relative z-10 border-t border-white/5 py-10 text-center mt-20">
-        <p class="text-slate-500 font-light tracking-wide">
-            Desenvolvido com foco em <span class="text-slate-300 font-semibold">Alta Performance B2B</span>
-        </p>
+    <footer class="border-t border-white/10 mt-12 py-8 text-center text-slate-500 text-sm relative z-10">
+        <p>Desenvolvido com foco em Alta Performance B2B</p>
     </footer>
 
-    <!-- Script para animação de Reveal no Scroll -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const reveals = document.querySelectorAll('.reveal');
-
+            
             const revealOnScroll = () => {
                 const windowHeight = window.innerHeight;
                 const elementVisible = 100;
-
+                
                 reveals.forEach((reveal) => {
                     const elementTop = reveal.getBoundingClientRect().top;
                     if (elementTop < windowHeight - elementVisible) {
@@ -346,11 +286,10 @@
                     }
                 });
             };
-
-            // Ativa os elementos que já estão na tela ao carregar
+            
+            // Initial check
             revealOnScroll();
-
-            // Ouve o evento de scroll
+            
             window.addEventListener('scroll', revealOnScroll);
         });
     </script>
